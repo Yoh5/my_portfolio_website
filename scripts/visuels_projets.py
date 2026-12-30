@@ -139,8 +139,8 @@ A_PRODUIRE = [
      "au lieu de reproposer la m\u00eame chose.",
      "101 tests"),
     ("cover-holokia", "Holokia Interview Agent",
-     "Agent d'entretien RH en production, utilis\u00e9 chaque jour par des "
-     "recruteurs. Six boucles de raisonnement.",
+     "Agent d'entretien RH en production, utilis\u00e9 pour le recrutement. "
+     "Six boucles de raisonnement.",
      "En production"),
 ]
 
@@ -154,10 +154,23 @@ for nom, titre, phrase, preuve in A_PRODUIRE:
 #     le chiffre qui la tranche. Un article ou un carnet n'a pas de capture
 #     d'ecran a montrer, et un graphique sorti de son protocole ne dit rien.
 RECHERCHE = [
+    # Phrases reduites a des chiffres et des noms pour les nouvelles : la
+    # couverture est la meme en francais et en anglais.
+    ("cover-rech-identity", "agent-identity-bench",
+     "OWASP Agentic Top 10  \u00b7  10/10  \u00b7  Inspect",
+     "World state: 69 % > 9 %   \u00b7   LLM judge: 66 % > 64 %"),
+    ("cover-rech-lora", "LoRA, log evidence",
+     "Qwen2.5-1.5B  \u00b7  AIT-LDS v2.0  \u00b7  macro-F1",
+     "Prompt 0.403   \u00b7   LoRA 0.884"),
+    ("cover-rech-gate", "Self-improving agents",
+     "SOC agent  \u00b7  759,322 log lines  \u00b7  hash-chained log",
+     "5 / 5 cheats rejected"),
+    ("cover-rech-oracle", "Oracle reach",
+     "Gemma 4 SWE corpus  \u00b7  129 tasks",
+     "92.1 %  >  80.2 %"),
     ("cover-rech-titfortat", "Tit for Tat, LLM",
-     "Ce qui sépare deux tailles d'un même modèle n'est pas de trahir moins, "
-     "c'est de savoir rentrer après avoir été puni.",
-     "14 % contre 100 % de réparation"),
+     "Nemotron, GPT-5, Claude, Gemini, Llama, Qwen, DeepSeek...",
+     "5 / 22"),
     ("cover-rech-biasbounty", "Bias Bounty",
      "La seule couche fine de chaleur urbaine manque là où le barème "
      "automatique ne peut pas la déclarer manquante.",
@@ -173,6 +186,25 @@ print("Couvertures de recherche :")
 for nom, titre, phrase, preuve in RECHERCHE:
     ko = couverture(nom, titre, phrase, preuve)
     print("  %-26s %3d/%3d Ko (webp/jpg)" % (nom, *ko))
+
+# --- 2 ter. Projets ajoutes en decembre 2026 ------------------------------
+ko = couverture("cover-agentsql", "agent-sql-oracle",
+                "Oracle Database  \u00b7  VPD  \u00b7  PL/SQL  \u00b7  prompt injection",
+                "0 / 60")
+print("  %-26s %3d/%3d Ko (webp/jpg)" % ("cover-agentsql", *ko))
+
+# Les demos : captures reelles des sites en ligne, deja composees dans leur
+# dossier par vitrines/_portfolio/faire_couvertures.py.
+for cle in ("sakan", "souche", "pointage", "hdiya", "cooperative",
+            "silicium", "mouja", "warda", "dar-zellige"):
+    source = os.path.join(ATELIER, "vitrines", "_portfolio", "cover-%s.png" % cle)
+    if not os.path.exists(source):
+        print("  MANQUE ", source)
+        continue
+    im = Image.open(source)
+    im.thumbnail((1000, 1000), Image.LANCZOS)
+    ko = enregistrer(im, "demo-" + cle)
+    print("  %-26s %3d/%3d Ko (webp/jpg)" % ("demo-" + cle, *ko))
 
 # --- 3. La distinction KeeperHub, citee et non fondue ----------------------
 PLANCHE = os.path.join(ATELIER, "document_rapport_stage", "candidature",

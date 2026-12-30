@@ -35,8 +35,8 @@ const About = () => {
           <div className="about-text-full">
             <p className="lead">
               {t({
-                fr: "Je suis Axel, étudiant ingénieur en intelligence artificielle et data à HESTIM Maroc. Je conçois et déploie des agents LLM en production — des systèmes qui planifient, utilisent des outils, mémorisent et s'auto-corrigent.",
-                en: "I am Axel, an engineering student in artificial intelligence and data at HESTIM Morocco. I design and deploy LLM agents in production — systems that plan, use tools, remember and correct themselves.",
+                fr: "Je suis Axel, étudiant ingénieur en intelligence artificielle et data à HESTIM Maroc. Je conçois des agents LLM qui planifient, utilisent des outils, mémorisent et s'auto-corrigent, puis je vérifie ce qu'ils font vraiment.",
+                en: "I am Axel, an engineering student in artificial intelligence and data at HESTIM Morocco. I design LLM agents that plan, use tools, remember and correct themselves, then I check what they really do.",
               })}
             </p>
 
@@ -49,8 +49,8 @@ const About = () => {
 
             <p>
               {t({
-                fr: "Ce qui m'intéresse surtout, c'est de rendre la décision d'un agent vérifiable : la mettre dans du code testé, la mesurer, et publier la limite avec le chiffre.",
-                en: "What interests me most is making an agent's decision checkable: putting it in tested code, measuring it, and publishing the limit alongside the figure.",
+                fr: "Ce qui m'intéresse surtout, c'est la sécurité des agents et l'IA appliquée à la cybersécurité : attaquer un agent, mesurer ce qui l'arrête vraiment, et publier la limite avec le chiffre.",
+                en: "What interests me most is agent security and AI applied to cybersecurity: attacking an agent, measuring what really stops it, and publishing the limit alongside the figure.",
               })}
             </p>
           </div>
@@ -64,19 +64,18 @@ const About = () => {
               </span>
             </div>
             <div className="stat-item">
-              {/* « 10+ » pendant que la page en montre vingt-et-un et que le
-                  héros annonce 1 159 tests : un chiffre arrondi vers le bas
-                  contredit la liste juste en dessous, et c'est le genre de
-                  détail qui fait douter des autres. */}
-              <span className="stat-number">22</span>
+              {/* Compté sur les fiches de Projects.jsx et de Recherche.jsx, pas
+                  arrondi : 32 fiches projet, 7 travaux. À recompter à chaque
+                  ajout. */}
+              <span className="stat-number">32</span>
               <span className="stat-label">
                 {t({ fr: "Projets publiés", en: "Published projects" })}
               </span>
             </div>
             <div className="stat-item">
-              <span className="stat-number">2</span>
+              <span className="stat-number">7</span>
               <span className="stat-label">
-                {t({ fr: "Entreprises", en: "Companies" })}
+                {t({ fr: "Travaux de recherche", en: "Research studies" })}
               </span>
             </div>
           </div>

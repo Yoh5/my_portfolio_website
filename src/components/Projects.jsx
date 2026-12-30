@@ -10,8 +10,8 @@ const GROUPS = [
     id: "voice",
     title: { fr: "Agents vocaux", en: "Voice agents" },
     note: {
-      fr: "Le modèle observe, le code décide. La mesure vit dans du code testé, pas dans le prompt.",
-      en: "The model observes, the code decides. The measurement lives in tested code, not in the prompt.",
+      fr: "La mesure vit dans du code testé, pas dans le prompt.",
+      en: "The measurement lives in tested code, not in the prompt.",
     },
     projects: [
       {
@@ -60,12 +60,12 @@ const GROUPS = [
       {
         title: "Holokia Interview Agent",
         resume: {
-          fr: "Agent d'entretien RH en production, utilisé chaque jour par des recruteurs. Six boucles de raisonnement.",
-          en: "An HR interview agent in production, used daily by recruiters. Six reasoning loops.",
+          fr: "Agent d'entretien RH en production, utilisé pour le recrutement. Six boucles de raisonnement.",
+          en: "An HR interview agent in production, used for recruiting. Six reasoning loops.",
         },
         description: {
-          fr: "Agent IA d'entretien RH autonome (WhatsApp + web), déployé en production et utilisé quotidiennement par des recruteurs. Six boucles de raisonnement — planification, auto-critique, mémoire candidat, sélection d'action, apprentissage du feedback — questions ancrées sur la fiche de poste et le CV, notation sur quatre axes, indice anti-triche, rapport PDF. Code client privé : architecture présentable sur demande.",
-          en: "An autonomous AI recruitment-interview agent (WhatsApp + web), deployed in production and used daily by recruiters. Six reasoning loops — planning, self-critique, candidate memory, action selection, learning from feedback — questions anchored to the job description and the CV, scoring on four axes, an anti-cheating signal, a PDF report. Client code is private: the architecture can be walked through on request.",
+          fr: "Agent IA d'entretien RH autonome (WhatsApp + web), déployé en production et utilisé pour le recrutement. Six boucles de raisonnement — planification, auto-critique, mémoire candidat, sélection d'action, apprentissage du feedback — questions ancrées sur la fiche de poste et le CV, notation sur quatre axes, indice anti-triche, rapport PDF. Code client privé : architecture présentable sur demande.",
+          en: "An autonomous AI recruitment-interview agent (WhatsApp + web), deployed in production and used for recruiting. Six reasoning loops — planning, self-critique, candidate memory, action selection, learning from feedback — questions anchored to the job description and the CV, scoring on four axes, an anti-cheating signal, a PDF report. Client code is private: the architecture can be walked through on request.",
         },
         tech: ["Python", "FastAPI", "LangGraph", "OpenAI/Groq", "Supabase", "Docker"],
         github: null,
@@ -73,6 +73,23 @@ const GROUPS = [
         image: "/my_portfolio_website/images/cover-holokia.jpg",
         vedette: true,
         color: "linear-gradient(135deg, #7b2ff7, #f107a3)"
+      },
+      {
+        title: "agent-sql-oracle",
+        resume: {
+          fr: "Un agent qui traduit une question en SQL Oracle, et 60 attaques contre lui. Avec les règles d'accès dans la base : 0 passe.",
+          en: "An agent that turns a question into Oracle SQL, and 60 attacks against it. With the access rules in the database: 0 get through.",
+        },
+        description: {
+          fr: "Qui arrête une injection de prompt : le modèle ou la base ? 20 attaques jouées 3 fois et 90 questions légitimes, contre une vraie base Oracle. Sans aucune barrière, 29 attaques sur 60 passent. Avec des consignes dans le prompt, aucune, mais c'est trompeur : la base, elle, en laisserait passer 42 à 54. Avec un compte Oracle par profil et une règle d'accès par ligne (VPD), aucune ne passe, même quand le modèle obéit à l'attaquant, et les questions légitimes trouvent toujours leur réponse. Même résultat avec Oracle Select AI à la place de l'agent.",
+          en: "Who stops a prompt injection: the model or the database? 20 attacks played 3 times and 90 legitimate questions, against a real Oracle database. With no barrier at all, 29 attacks out of 60 get through. With instructions in the prompt, none do, but that is misleading: the database itself would let 42 to 54 pass. With one Oracle account per profile and a row-level access rule (VPD), none get through even when the model obeys the attacker, and legitimate questions still get their answer. Same result with Oracle Select AI in place of the agent.",
+        },
+        tech: ["Python", "Oracle", "PL/SQL", "VPD", "gpt-oss-120b"],
+        vedette: true,
+        github: "https://github.com/Yoh5/agent-sql-oracle",
+        demo: null,
+        image: "/my_portfolio_website/images/cover-agentsql.jpg",
+        color: "linear-gradient(135deg, #7f1d1d, #0f172a)"
       },
       {
         title: "Spend Mandate",
@@ -161,12 +178,12 @@ const GROUPS = [
       {
         title: "Intelligent Data Cleaner",
         resume: {
-          fr: "Vise un score de qualité chiffré et itère. Livre le script Python qu'on peut rejouer sans l'application. 33 tests.",
-          en: "Aims at a numeric quality score and iterates. Hands back the Python script you can replay without the app. 33 tests.",
+          fr: "Une barrière avant la base : le fichier est réparé pour un usage déclaré, puis contrôlé par un vérificateur séparé. 379 tests.",
+          en: "A gate before your database: the file is repaired for a declared use, then checked by a separate verifier. 379 tests.",
         },
         description: {
-          fr: "Nettoyage de données agentique : il vise un score de qualité chiffré et itère — profilage, le LLM choisit et justifie une stratégie par problème, application, re-profilage, on garde la meilleure version. Repli rule-based si le LLM échoue. Livre le fichier nettoyé et un script Python autonome que l'on peut relire et rejouer sans l'application. Le script exécuté côté serveur ne reçoit plus l'environnement du serveur : il tournait avec la clé d'API, que trois lignes suffisaient à ressortir. 33 tests.",
-          en: "Agentic data cleaning: it targets a numeric quality score and iterates — profile, the LLM picks and justifies a strategy per problem, apply, re-profile, keep the best version. Rule-based fallback if the LLM fails. It hands back the cleaned file and a standalone Python script you can read and replay without the app. The server-side script no longer inherits the server's environment: it used to run with the API key, which three lines were enough to exfiltrate. 33 tests.",
+          fr: "Un nettoyeur qui note son propre travail finit par se donner une bonne note : la première version rendait 100/100 sur un fichier où 247 lignes sur 400 avaient été remplies par « inconnu ». Aujourd'hui, on déclare l'usage du fichier (entraîner un modèle, charger une base, alimenter un tableau de bord), l'outil en tire un contrat, répare dans un budget, puis un vérificateur séparé contrôle le résultat et peut contredire la réparation. Il rend aussi la liste de ce qu'il a refusé de faire. 379 tests.",
+          en: "A cleaner that grades its own work ends up giving itself a good grade: the first version returned 100/100 on a file where 247 rows out of 400 had been filled with 'unknown'. Now you declare what the file is for (training a model, loading a database, feeding a dashboard), the tool derives a contract, repairs within a budget, and a separate verifier checks the result and can contradict the repair. It also returns the list of what it refused to do. 379 tests.",
         },
         tech: ["Python", "FastAPI", "OpenAI", "Pandas", "Next.js", "React"],
         github: "https://github.com/Yoh5/intelligent_data_cleaner",
@@ -237,11 +254,11 @@ const GROUPS = [
       {
         title: {
           fr: "Correctifs acceptés en amont",
-          en: "Patches merged upstream",
+          en: "Patches accepted upstream",
         },
         resume: {
-          fr: "Cinq contributions fusionnées chez KeeperHub et chez Nebius — dont un identifiant de modèle documenté en minuscules qui rendait 404.",
-          en: "Five contributions merged upstream at KeeperHub and Nebius — including a model identifier documented in lowercase that returned a 404.",
+          fr: "Cinq contributions acceptées chez KeeperHub et chez Nebius — dont un identifiant de modèle documenté en minuscules qui rendait 404.",
+          en: "Five contributions accepted upstream at KeeperHub and Nebius — including a model identifier documented in lowercase that returned a 404.",
         },
         description: {
           fr: "Trois pull requests fusionnées dans KeeperHub : un script de build effaçait deux fichiers suivis par git et sortait en vert ; il échoue maintenant franchement. Et deux contributions acceptées dans le dépôt de Nebius le 30 octobre 2026 : une correction de l'identifiant du modèle Nemotron, documenté en minuscules alors que l'API ne sert que la forme mixte — vérifié sur les deux points d'entrée, 200 contre 404 ; et une mesure sur l'API vivante montrant qu'une réponse de raisonnement tronquée rend son texte sous la clé `reasoning` et non `reasoning_content`, ce qui faisait lire une réponse vide aux clients portés depuis un autre fournisseur. Nebius en a tiré une section de documentation. Petit à chaque fois, et c'est le genre de bug qui coûte une après-midi à quelqu'un d'autre.",
@@ -252,6 +269,160 @@ const GROUPS = [
         demo: null,
         image: "/my_portfolio_website/images/cover-failclosed.jpg",
         color: "linear-gradient(135deg, #2d3436, #636e72)"
+      }
+    ]
+  },
+  {
+    id: "sites",
+    title: { fr: "Sites et applications de démonstration", en: "Demo sites and apps" },
+    note: {
+      fr: "Les entreprises sont fictives, les sites sont réels : ils sont tous en ligne et s'essaient tout de suite.",
+      en: "The businesses are fictional, the sites are real: all of them are live and can be tried right away.",
+    },
+    projects: [
+      {
+        title: "Sakan",
+        resume: {
+          fr: "Location de logements : la base refuse qu'une même nuit soit louée deux fois.",
+          en: "Home rentals: the database refuses to rent the same night twice.",
+        },
+        description: {
+          fr: "Une application à deux espaces, locataire et propriétaire. La page n'envoie que des dates : le prix, les conflits et les nuits bloquées sont décidés par PostgreSQL, et testés avec deux personnes qui acceptent au même instant. 10 défauts injectés sur 10 détectés par les tests.",
+          en: "A two-sided application, tenant and owner. The page only sends dates: price, conflicts and blocked nights are decided by PostgreSQL, and tested with two people accepting at the same moment. 10 out of 10 injected defects caught by the tests.",
+        },
+        tech: ["Astro", "PostgreSQL", "Supabase"],
+        github: "https://github.com/Yoh5/vitrine-location",
+        demo: "https://sakan-location.netlify.app",
+        image: "/my_portfolio_website/images/demo-sakan.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Souche",
+        resume: {
+          fr: "Le devis de l'artisan, fait sur le téléphone, chez le client, même hors connexion.",
+          en: "A tradesperson's quote, made on the phone, at the client's home, even offline.",
+        },
+        description: {
+          fr: "Les cotes de la pièce se tracent à l'échelle et remplissent le devis, qui se signe au doigt et part par WhatsApp. Rien ne quitte le téléphone. 27 devis relus par un second moteur de calcul écrit séparément : 0 alerte. 20 erreurs injectées sur 20 détectées.",
+          en: "Room dimensions are drawn to scale and fill in the quote, which is signed by finger and sent over WhatsApp. Nothing leaves the phone. 27 quotes re-read by a second, separately written calculation engine: 0 alerts. 20 out of 20 injected errors caught.",
+        },
+        tech: ["PWA", "JavaScript", "PDF"],
+        github: "https://github.com/Yoh5/vitrine-devis",
+        demo: "https://souche-devis.netlify.app",
+        image: "/my_portfolio_website/images/demo-souche.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Pointage",
+        resume: {
+          fr: "Des factures PDF vers Excel : chaque montant est recompté, le doute est signalé, jamais deviné.",
+          en: "PDF invoices to Excel: every amount is recomputed, and doubt is flagged, never guessed.",
+        },
+        description: {
+          fr: "Tout se passe dans le navigateur, aucun PDF n'est envoyé. 90 champs justes sur 90 sur le jeu d'essai, puis 48 sur 50 sur un jeu écrit après le moteur ; les 2 manqués étaient signalés introuvables, sans valeur inventée.",
+          en: "Everything runs in the browser, no PDF is uploaded. 90 fields right out of 90 on the development set, then 48 out of 50 on a set written after the engine; the 2 misses were flagged as not found, with no invented value.",
+        },
+        tech: ["JavaScript", "pdf.js", "Excel"],
+        github: "https://github.com/Yoh5/vitrine-factures",
+        demo: "https://pointage-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-pointage.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Dar Hdiya",
+        resume: {
+          fr: "Une boutique en français, arabe et anglais, où la base décide du prix et du stock.",
+          en: "A shop in French, Arabic and English, where the database decides price and stock.",
+        },
+        description: {
+          fr: "Prix, remise, frais et stock sont recalculés par la base à la commande : modifier la page ne fait pas payer moins. Deux clients sur la dernière pièce au même instant : un seul l'obtient, l'autre est prévenu.",
+          en: "Price, discount, fees and stock are recomputed by the database at checkout: editing the page does not make you pay less. Two customers on the last item at the same moment: only one gets it, the other is told.",
+        },
+        tech: ["Astro", "PostgreSQL", "Supabase"],
+        github: "https://github.com/Yoh5/vitrine-boutique",
+        demo: "https://dar-hdiya-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-hdiya.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Tazemmourt",
+        resume: {
+          fr: "Site d'export d'une coopérative : traçabilité par lot avec QR code, en trois langues.",
+          en: "Export site for a cooperative: batch traceability with QR codes, in three languages.",
+        },
+        description: {
+          fr: "Le QR code d'une bouteille mène à sa parcelle, à ses dates de récolte et à son analyse. Demande de cotation en trois étapes et fiches techniques PDF. 138 tests, 13 erreurs injectées sur 13 détectées. L'arabe n'a pas encore été relu par un arabophone.",
+          en: "A bottle's QR code leads to its plot, harvest dates and lab analysis. A three-step quote request and PDF data sheets. 138 tests, 13 out of 13 injected errors caught. The Arabic has not yet been proofread by a native speaker.",
+        },
+        tech: ["Astro", "TypeScript", "Playwright"],
+        github: "https://github.com/Yoh5/vitrine-cooperative",
+        demo: "https://cooperative-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-cooperative.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Silicium",
+        resume: {
+          fr: "Atelier de réparation : prix estimé par panne et suivi par numéro de ticket.",
+          en: "Repair shop: price estimate per fault and tracking by ticket number.",
+        },
+        description: {
+          fr: "Appareil, panne, puis fourchette de prix, délai et garantie. Le message WhatsApp se compose tout seul. Français, anglais et arabe.",
+          en: "Device, fault, then price range, lead time and warranty. The WhatsApp message writes itself. French, English and Arabic.",
+        },
+        tech: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Yoh5/vitrine-silicium",
+        demo: "https://silicium-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-silicium.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Mouja",
+        resume: {
+          fr: "Club de sport : planning de la semaine et réservation d'un cours en un clic.",
+          en: "Sports club: weekly schedule and one-click class booking.",
+        },
+        description: {
+          fr: "Le planning se filtre par discipline ; un clic présélectionne la prochaine date du cours et prépare le message WhatsApp. Français, anglais et arabe.",
+          en: "The schedule filters by discipline; one click preselects the next date of the class and prepares the WhatsApp message. French, English and Arabic.",
+        },
+        tech: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Yoh5/vitrine-mouja",
+        demo: "https://mouja-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-mouja.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Warda",
+        resume: {
+          fr: "Institut de beauté et hammam : créneaux calculés selon les horaires et la durée du soin.",
+          en: "Beauty salon and hammam: slots computed from opening hours and treatment length.",
+        },
+        description: {
+          fr: "Soins classés avec durée et prix, puis rendez-vous par WhatsApp, jours fermés signalés. Français, anglais et arabe.",
+          en: "Treatments listed with length and price, then booking over WhatsApp, closed days flagged. French, English and Arabic.",
+        },
+        tech: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Yoh5/vitrine-warda",
+        demo: "https://warda-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-warda.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
+      },
+      {
+        title: "Dar Zellige",
+        resume: {
+          fr: "Restaurant marocain : carte, réservation par WhatsApp, trois langues.",
+          en: "Moroccan restaurant: menu, WhatsApp booking, three languages.",
+        },
+        description: {
+          fr: "L'arabe retourne toute la page de droite à gauche. Le contenu tient dans un seul fichier que le client peut modifier lui-même.",
+          en: "Arabic flips the whole page right to left. All content sits in a single file the client can edit alone.",
+        },
+        tech: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Yoh5/vitrine-dar-zellige",
+        demo: "https://dar-zellige-demo.netlify.app",
+        image: "/my_portfolio_website/images/demo-dar-zellige.jpg",
+        color: "linear-gradient(135deg, #334155, #0f172a)"
       }
     ]
   },
@@ -289,7 +460,7 @@ const GROUPS = [
         tech: ["Nginx", "Bash", "Awk"],
         github: "https://github.com/Axl-Projects/Roadmap_sh/tree/main/Nginx_Log_Analyzer",
         demo: null,
-        image: "/my_portfolio_website/images/nginx.jpg",
+        image: "/my_portfolio_website/images/ngnix.jpg",
         color: "linear-gradient(135deg, #009639, #00b336)"
       },
       {
@@ -527,9 +698,9 @@ const ProjectCard = ({ project }) => {
   );
 };
 
-// Vingt-deux cartes d'un bloc, c'est une archive, pas un argument : le lecteur
+// Trente-deux cartes d'un bloc, c'est une archive, pas un argument : le lecteur
 // qui survole y trouve « prédiction de survie du Titanic » au même rang qu'un
-// agent en production et en conclut que tout se vaut. Les sept qui portent la
+// agent en production et en conclut que tout se vaut. Les huit qui portent la
 // candidature passent devant ; le reste existe toujours, à un clic.
 //
 // Les groupes sont conservés pour la suite — ils disent ce qu'on regarde — mais
@@ -551,8 +722,8 @@ const Projects = () => {
       <h2 className="section-title">{t({ fr: "Projets", en: "Projects" })}</h2>
       <p className="section-chapeau">
         {t({
-          fr: "Sept projets portent l'essentiel du travail : des agents qui décident dans du code testé, chacun avec sa mesure et son dépôt.",
-          en: "Seven projects carry most of the work: agents that decide in tested code, each with its measurement and its repository.",
+          fr: "Huit projets portent l'essentiel du travail, chacun avec sa mesure. Les démos en ligne sont juste après, avec les autres.",
+          en: "Eight projects carry most of the work, each with its measurement. The live demos come right after, with the others.",
         })}
       </p>
 

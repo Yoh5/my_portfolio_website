@@ -18,6 +18,10 @@ const Skills = () => {
         { name: "RAG", icon: "fas fa-search" },
         { name: "Prompt Engineering", icon: "fas fa-magic" },
         { name: "Agents & Tool-use", icon: "fas fa-cogs" },
+        { name: "MCP", icon: "fas fa-plug" },
+        { name: { fr: "Évaluation (Inspect)", en: "Evaluation (Inspect)" }, icon: "fas fa-vial" },
+        { name: { fr: "Sécurité des agents", en: "Agent security" }, icon: "fas fa-shield-halved" },
+        { name: "Fine-tuning (LoRA)", icon: "fas fa-sliders" },
         { name: "FastAPI", icon: "devicon-fastapi-plain colored" }
       ]
     },
@@ -27,6 +31,8 @@ const Skills = () => {
       skills: [
         { name: "Python", icon: "devicon-python-plain colored" },
         { name: "JavaScript", icon: "devicon-javascript-plain colored" },
+        { name: "TypeScript", icon: "devicon-typescript-plain colored" },
+        { name: "Rust", icon: "devicon-rust-plain" },
         { name: "PHP", icon: "devicon-php-plain colored" },
         { name: "Java", icon: "devicon-java-plain colored" },
         { name: "C / C++", icon: "devicon-c-plain colored" },
@@ -49,7 +55,7 @@ const Skills = () => {
       ]
     },
     {
-      title: { fr: "Developement Backend", en: "Backend development" },
+      title: { fr: "Développement Backend", en: "Backend development" },
       icon: "fas fa-server",
       skills: [
         { name: "FastAPI", icon: "devicon-fastapi-plain colored" },
@@ -66,6 +72,8 @@ const Skills = () => {
       icon: "fas fa-palette",
       skills: [
         { name: "React", icon: "devicon-react-original colored" },
+        { name: "Next.js", icon: "devicon-nextjs-plain" },
+        { name: "Astro", icon: "fas fa-rocket" },
         { name: "React Native", icon: "devicon-react-original colored" },
         { name: "HTML5", icon: "devicon-html5-plain colored" },
         { name: "CSS3", icon: "devicon-css3-plain colored" }
@@ -78,6 +86,8 @@ const Skills = () => {
         { name: "MySQL", icon: "devicon-mysql-plain colored" },
         { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
         { name: "Oracle", icon: "devicon-oracle-original colored" },
+        { name: "Supabase", icon: "devicon-supabase-plain colored" },
+        { name: "Redis", icon: "devicon-redis-plain colored" },
         { name: "MongoDB", icon: "devicon-mongodb-plain colored" },
         { name: "NoSQL", icon: "fas fa-database" }
       ]

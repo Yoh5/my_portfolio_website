@@ -45,8 +45,9 @@ const PILIERS = [
       { fr: "Boucles agentiques : planning, mémoire, feedback", en: "Agentic loops: planning, memory, feedback" },
       { fr: "Tool-use, tests & robustesse (fail-open)", en: "Tool use, tests & robustness (fail-open)" },
       "OpenAI · Groq · Anthropic · Nebius",
+      { fr: "Injection de prompt : attaques et défenses", en: "Prompt injection: attacks and defences" },
     ],
-    projets: ["Holokia Interview Agent", "Tech Watch Agent", "Career Match Agent"],
+    projets: ["Holokia Interview Agent", "agent-sql-oracle", "Glass Box"],
     experience: "Production",
   },
   {
@@ -68,7 +69,7 @@ const PILIERS = [
       { fr: "Architecture MVC & microservices", en: "MVC architecture & microservices" },
       "PostgreSQL · Supabase · Redis · MySQL",
     ],
-    projets: ["Probe", "Shippackage", "Area"],
+    projets: ["Sakan", "Dar Hdiya", "Probe"],
     experience: { fr: "2+ ans", en: "2+ years" },
   },
   {
@@ -110,6 +111,7 @@ const PILIERS = [
     highlights: [
       { fr: "Régression · classification · clustering", en: "Regression · classification · clustering" },
       "Python : scikit-learn, Pandas, NumPy",
+      { fr: "Fine-tuning LoRA d'un petit modèle", en: "LoRA fine-tuning of a small model" },
       { fr: "SQL avancé & optimisation", en: "Advanced SQL & tuning" },
       { fr: "ETL & reporting (Orabank)", en: "ETL & reporting (Orabank)" },
     ],
@@ -206,7 +208,7 @@ const Expertise = () => {
       </div>
 
       <div className="expertise-cta">
-        <p>Besoin d'une solution sur mesure ?</p>
+        <p>{t({ fr: "Besoin d'une solution sur mesure ?", en: "Need something built for you?" })}</p>
         <button
           className="btn btn-primary"
           type="button"
@@ -214,7 +216,7 @@ const Expertise = () => {
             document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
           }
         >
-          Discutons de votre projet
+          {t({ fr: "Discutons de votre projet", en: "Let's talk about your project" })}
         </button>
       </div>
     </section>

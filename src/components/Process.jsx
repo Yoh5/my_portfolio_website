@@ -11,16 +11,14 @@ import { useT } from "../context/lang";
 const ETAPES = [
   {
     rang: "01",
-    titre: { fr: "Le modèle lit, il ne décide pas", en: "The model reads, it does not decide" },
-    corps:
-{
-      fr: "Un LLM transcrit, extrait, reformule — ce qu'il fait bien. Ce qui autorise, refuse ou chiffre vit dans du code qu'on peut relire ligne à ligne.",
-      en: "An LLM transcribes, extracts, rephrases — what it is good at. Whatever allows, refuses or quantifies lives in code you can read line by line.",
+    titre: { fr: "Choisir qui décide, exprès", en: "Choose who decides, on purpose" },
+    corps: {
+      fr: "Le modèle, du code testé, la base de données, un humain : chaque projet a sa bonne réponse. Ce qui compte, c'est de la choisir et de prouver qu'elle tient.",
+      en: "The model, tested code, the database, a human: each project has its own right answer. What matters is choosing it, then proving that it holds.",
     },
-    preuve:
-{
-      fr: "Probe : le modèle ne voit jamais les quatre signaux de diction et ne choisit jamais l'instruction. Il choisit la formulation.",
-      en: "Probe: the model never sees the four speech signals and never picks the instruction. It picks the wording.",
+    preuve: {
+      fr: "agent-sql-oracle : avec des consignes seules, aucune des 60 attaques ne passe, mais la base en laisserait passer 42 à 54. Avec les règles dans la base : 0.",
+      en: "agent-sql-oracle: with instructions alone, 0 attacks out of 60 get through, yet the database would let 42 to 54 pass. With the rules in the database: 0.",
     },
   },
   {
@@ -75,8 +73,8 @@ const Process = () => {
     <h2 className="section-title">{t({ fr: "Méthode", en: "Method" })}</h2>
     <p className="process-chapeau">
       {t({
-        fr: "Les vingt-deux projets de cette page ne sont pas vingt-deux idées. C'est la même, quatre fois par projet.",
-        en: "The twenty-two projects on this page are not twenty-two ideas. They are the same one, four times per project.",
+        fr: "Les sujets changent d'un projet à l'autre. Ces quatre habitudes, non.",
+        en: "The subjects change from one project to the next. These four habits do not.",
       })}
     </p>
 

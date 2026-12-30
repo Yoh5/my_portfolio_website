@@ -1,5 +1,5 @@
 import React from "react";
-import { useT } from "../context/lang";
+import { useLang, useT } from "../context/lang";
 
 // Le héros portait une animation de titres de poste qui tournaient — « AI /
 // Agent Engineer », puis trois variantes. C'est le dispositif le plus templaté
@@ -21,16 +21,24 @@ import { useT } from "../context/lang";
 // First annonçait 146 tests et en passe 267 ; Runway annonçait 302 et en passe
 // 309 ; Career Match affichait 208, c'est juste, c'est son README qui était
 // resté à 199. Spend Mandate entre dans le compte avec ses 121.
+//
+// Recompté le 29/12/2026 : Data Cleaner passe de 33 à 379, et
+// agent-identity-bench entre avec 318. 178 + 121 + 191 + 267 + 208 + 101 + 329
+// + 309 + 379 + 318 = 2 401, sur dix projets. « Utilisés chaque jour » a été
+// retiré : l'usage est confirmé, pas sa fréquence.
+//
+// Le titre disait « Le modèle lit. Le code décide. » C'est un bon principe pour
+// certains projets, pas pour tous : ce qui les réunit, c'est la mesure.
 const PREUVES = [
   {
-    chiffre: { fr: "1 737", en: "1,737" },
-    quoi: { fr: "tests sur 9 projets mesurés", en: "tests across 9 measured projects" },
+    chiffre: { fr: "2 401", en: "2,401" },
+    quoi: { fr: "tests sur 10 projets", en: "tests across 10 projects" },
   },
   {
-    chiffre: "2",
+    chiffre: "10/10",
     quoi: {
-      fr: "agents en production, utilisés chaque jour",
-      en: "agents in production, used every day",
+      fr: "risques OWASP pour agents, mesurés sur 5 modèles",
+      en: "OWASP agentic risks, measured on 5 models",
     },
   },
   {
@@ -41,6 +49,7 @@ const PREUVES = [
 
 const Hero = () => {
   const t = useT();
+  const { lang } = useLang();
 
   const allerA = (id) => {
     const el = document.getElementById(id);
@@ -49,8 +58,9 @@ const Hero = () => {
 
   const telechargerCV = () => {
     const lien = document.createElement("a");
-    lien.href = "/my_portfolio_website/images/CV_pro_Axel.pdf";
-    lien.download = "CV_Axel_AHO.pdf";
+    const suffixe = lang === "fr" ? "FR" : "EN";
+    lien.href = `/my_portfolio_website/images/CV_Axel_AHO_${suffixe}.pdf`;
+    lien.download = `CV_Axel_AHO_${suffixe}.pdf`;
     document.body.appendChild(lien);
     lien.click();
     document.body.removeChild(lien);
@@ -64,17 +74,17 @@ const Hero = () => {
         </p>
 
         <h1 className="hero-these">
-          {t({ fr: "Le modèle lit.", en: "The model reads." })}
+          {t({ fr: "Je construis des agents IA.", en: "I build AI agents." })}
           <br />
           <span className="highlight">
-            {t({ fr: "Le code décide.", en: "The code decides." })}
+            {t({ fr: "Et je mesure s'ils tiennent.", en: "Then I measure if they hold." })}
           </span>
         </h1>
 
         <p className="hero-sous">
           {t({
-            fr: "Je construis des agents LLM qui tournent en production — et je mets la décision dans du code testé plutôt que dans un prompt. Quand un agent se trompe, ce qui l'arrête doit être relisible par un humain.",
-            en: "I build LLM agents that run in production — and I put the decision in tested code rather than in a prompt. When an agent gets it wrong, whatever stops it has to be readable by a human.",
+            fr: "Un agent d'entretien en production, utilisé pour le recrutement, et des bancs qui attaquent mes propres agents. Un agent qui a l'air sûr et un agent qui l'est, ce n'est pas la même chose : je publie la différence, avec ses limites.",
+            en: "An interview agent in production, used for recruiting, and test benches that attack my own agents. An agent that looks safe and an agent that is safe are not the same thing: I publish the difference, with its limits.",
           })}
         </p>
 
