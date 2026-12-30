@@ -7,16 +7,29 @@ import { useT } from "../context/lang";
 // découle — c'est le genre de couplage qui ne se voit qu'une fois bilingue.
 const FORMATIONS = [
   {
-    school: "HESTIM Maroc",
+    school: "ISGA Maroc",
     degree: {
-      fr: "Cycle ingénieur d'État — IA & Data",
-      en: "State engineering degree — AI & Data",
+      fr: "Cycle ingénieur — IA & Data (2e année)",
+      en: "Engineering degree — AI & Data (2nd year)",
     },
-    period: "2025 - 2028",
+    period: "2026 - 2028",
     statut: "encours",
     description: {
       fr: "Machine learning, analyse de données, Python, SQL, statistiques, IA appliquée",
       en: "Machine learning, data analysis, Python, SQL, statistics, applied AI",
+    },
+  },
+  {
+    school: "HESTIM Maroc",
+    degree: {
+      fr: "Cycle ingénieur — IA & Data (1re année)",
+      en: "Engineering degree — AI & Data (1st year)",
+    },
+    period: "2025 - 2026",
+    statut: "termine",
+    description: {
+      fr: "Première année du cycle ingénieur, dans la même filière",
+      en: "First year of the engineering degree, in the same field",
     },
   },
   {

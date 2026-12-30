@@ -35,8 +35,8 @@ const About = () => {
           <div className="about-text-full">
             <p className="lead">
               {t({
-                fr: "Je suis Axel, étudiant ingénieur en intelligence artificielle et data à HESTIM Maroc. Je conçois des agents LLM qui planifient, utilisent des outils, mémorisent et s'auto-corrigent, puis je vérifie ce qu'ils font vraiment.",
-                en: "I am Axel, an engineering student in artificial intelligence and data at HESTIM Morocco. I design LLM agents that plan, use tools, remember and correct themselves, then I check what they really do.",
+                fr: "Je suis Axel, étudiant ingénieur en intelligence artificielle et data à l'ISGA Casablanca. Je conçois des agents LLM qui planifient, utilisent des outils, mémorisent et s'auto-corrigent, puis je vérifie ce qu'ils font vraiment.",
+                en: "I am Axel, an engineering student in artificial intelligence and data at ISGA Casablanca. I design LLM agents that plan, use tools, remember and correct themselves, then I check what they really do.",
               })}
             </p>
 
